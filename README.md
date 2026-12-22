@@ -64,7 +64,7 @@ Flat naming used in the repo:
 - **Style:** the designer's own style — heavy headline + very light sub-line (weight contrast), cyan section labels, pink item labels, glassmorphism cards, glow on headlines, kashida in Arabic chapter titles.
 - **Colors:** background `#03030f`; blue `#1219FF`; navy `#01087A`; cyan `#1AE4F6`; violet `#7B2CFF`; magenta `#E43CF5`.
 - **Font:** **Thmanyah Sans** (ثمانية) for Arabic and English, weights Light/Regular/Medium/Bold/Black (files in the repo).
-- **Tubes:** the 3D glass tubes are placed at the **exact coordinates from the PDF**, including the "weave" (a tube passing behind and in front of title letters / behind the head in the photos). This is done with SVG: a back copy + a front copy clipped by the original PDF clip path. Positions live in `svgs.json` (built by `scenes.py` + `build_svg.py` from the PDF).
+- **Tubes:** the 3D glass tubes are based on the PDF layout, but re-angled (Dec 2026) so they are **never cropped at a section's top/bottom — they may only leave through the left/right page edge**, including the "weave" (a tube passing behind and in front of title letters / behind the head in the photos). This is done with SVG: a back copy + a front copy clipped by the original PDF clip path. Positions live in `svgs.json` (built by `scenes.py` + `build_svg.py` from the PDF).
 - **Chapter titles** (PORTFOLIO, LOGOS, …) are the designer's original English artwork; in Arabic mode an Arabic title appears under each one.
 
 ---
@@ -72,7 +72,7 @@ Flat naming used in the repo:
 ## 5) Page structure / أقسام الصفحة (in order)
 1. Hero — PORTFOLIO 2026 (woven tubes)
 2. File contents (5 links)
-3. About me (photo wrapped by tube) + stats (16+ years, 13 logos, 57+ social designs)
+3. About me (photo wrapped by tube) + stats (16+ years, 50+ logos, 1500+ social designs)
 4. Toolkit (Photoshop / Illustrator / InDesign — Professional; AI tools — Good)
 5. **LOGOS** chapter → Tajareb identity → Ertekaz identity → Single logos grid (11 logos)
 6. **SOCIAL MEDIA** chapter → NAQSH · MAWANI (+ square series) · Roads Association · Year of the Camel 2024 · National & religious occasions · Brands & campaigns · Talent Management in Al-Baha

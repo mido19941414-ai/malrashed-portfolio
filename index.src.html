@@ -107,7 +107,7 @@ html[lang=ar] .label{letter-spacing:0;font-size:15px;font-weight:700}
 .card.rv-mask.in:hover>img{transform:scale(1.06)}
 
 /* ---------- Stage scenes (tubes placed exactly as in the portfolio) ---------- */
-.stage{display:block;width:100%;height:100%;overflow:hidden}
+.stage{display:block;width:100%;height:100%;overflow:visible} /* never crop tubes top/bottom: they may only leave through the left/right page edge */
 .tb image{image-rendering:auto}
 .tb.sm{animation:fl 7s ease-in-out infinite}
 .tb.sm.f1{animation-duration:8s;animation-delay:-2s}.tb.sm.f2{animation-duration:6.5s;animation-delay:-4s}.tb.sm.f3{animation-duration:9s;animation-delay:-1s}
@@ -197,6 +197,9 @@ html[lang=ar] .chapter .cap b{display:block}
 .sw i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
 [data-zoom]{cursor:zoom-in}
 .edge{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 30px 60px rgba(123,44,255,.35))}
+/* .gap = sits in the empty space between two sections, never over/behind cards */
+html[lang=ar] .press .edge img{scale:-1 1}
+.edge.gap{width:var(--w);bottom:calc(var(--w)/-2 - 75px)}
 .edge img{width:100%;animation:drift 12s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(3deg)}}
 
@@ -265,7 +268,7 @@ html[lang=ar] .bk h5{font-weight:700}
 .pgrid .card{aspect-ratio:3/2}
 .pgrid .card:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .press{position:relative}
-.press img.me{position:relative;z-index:2;filter:grayscale(1);width:100%}
+.press img.me{position:relative;z-index:2;filter:grayscale(1);width:100%;-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%)}
 
 /* ---------- Thanks + contact ---------- */
 .thanks-stage{padding:0;height:clamp(360px,46vw,100vh)}
@@ -526,8 +529,8 @@ html[dir=rtl] .eyebrow::before{transform-origin:right}
       <p class="lead rv" style="--dl:.15s;margin-top:18px" data-ar="أرى في كل صورة فكرة، وفي كل مشروع فرصة لصناعة أثر حقيقي. أجمع بين الإبداع والتفكير الاستراتيجي والدقة في التفاصيل، لأحوّل الأفكار إلى تجارب بصرية تقوّي حضور العلامة التجارية، وتوصل رسالتها بوضوح، وتصنع نجاحًا يدوم.">I see every image as a source of insight and every project as an opportunity to create something purposeful. By combining creativity, strategic thinking, and attention to detail, I transform ideas into compelling visual experiences that strengthen brands, communicate clearly, and contribute to lasting project success.</p>
       <div class="stats rv" style="--dl:.2s">
         <div class="stat"><b><span class="count" data-to="16">0</span>+</b><span data-ar="عامًا من الخبرة">Years experience</span></div>
-        <div class="stat"><b><span class="count" data-to="13">0</span></b><span data-ar="شعارًا وهوية">Logos & identities</span></div>
-        <div class="stat"><b><span class="count" data-to="57">0</span>+</b><span data-ar="تصميم سوشال ميديا">Social designs</span></div>
+        <div class="stat"><b><span class="count" data-to="50">0</span>+</b><span data-ar="شعارًا وهوية">Logos & identities</span></div>
+        <div class="stat"><b><span class="count" data-to="1500">0</span>+</b><span data-ar="تصميم سوشال ميديا">Social designs</span></div>
       </div>
     </div>
   </div>
@@ -559,7 +562,7 @@ html[dir=rtl] .eyebrow::before{transform-origin:right}
 </section>
 
 <section class="project">
-  <div class="edge" style="width:clamp(240px,26vw,440px);top:-120px;inset-inline-start:-60px"><img src="assets/tubes/t13.webp" alt=""></div>
+  <div class="edge gap" style="--w:clamp(180px,17vw,260px);inset-inline-end:-50px"><img src="assets/tubes/t13.webp" alt=""></div>
   <div class="wrap">
     <div class="info glass rv">
       <div class="eyebrow" data-ar="هوية بصرية">Visual identity</div>
@@ -583,7 +586,7 @@ html[dir=rtl] .eyebrow::before{transform-origin:right}
 </section>
 
 <section class="project">
-  <div class="edge" style="width:clamp(220px,24vw,400px);top:10%;inset-inline-end:-110px"><img src="assets/tubes/t14.webp" alt=""></div>
+  <div class="edge gap" style="--w:clamp(180px,17vw,260px);inset-inline-start:-60px"><img src="assets/tubes/t14.webp" alt=""></div>
   <div class="wrap">
     <div class="info glass rv">
       <div class="eyebrow" data-ar="هوية بصرية">Visual identity</div>
@@ -606,7 +609,7 @@ html[dir=rtl] .eyebrow::before{transform-origin:right}
 </section>
 
 <section class="logos">
-  <div class="edge" style="width:clamp(200px,22vw,380px);bottom:-60px;inset-inline-start:-80px"><img src="assets/tubes/t15.webp" alt=""></div>
+  <div class="edge gap" style="--w:clamp(180px,17vw,260px);right:-60px"><img src="assets/tubes/t15.webp" alt=""></div>
   <div class="wrap">
     <div class="eyebrow rv" data-ar="شعارات مستقلة">Single logo projects</div>
     <h3 class="title rv glow-t" data-ar="شعارات تبقى في الذاكرة<small>حروف عربية بخطوط نظيفة، بنسختين عربية وإنجليزية</small>">Marks made to last<small>Arabic letterform marks — monoline, clean, bilingual</small></h3>
@@ -622,7 +625,7 @@ html[dir=rtl] .eyebrow::before{transform-origin:right}
       <div class="logo-cell rv"><img src="assets/work/logo-basma.webp" alt="Basmat Tamayoz" data-zoom data-g="logos"><span data-ar="بصمة تميز">Basmat Tamayoz</span></div>
       <div class="logo-cell rv" style="--dl:.05s"><img src="assets/work/logo-rehab.webp" alt="Calligraphic mark" data-zoom data-g="logos"><span data-ar="شعار خطي">Calligraphic mark</span></div>
       <div class="logo-cell rv" style="--dl:.1s"><img src="assets/work/logo-hareer.webp" alt="Hareer" data-zoom data-g="logos"><span data-ar="حرير">Hareer</span></div>
-      <div class="logo-cell more rv" style="--dl:.15s"><div><b class="glow-t"><span class="count" data-to="13">0</span></b><small data-ar="شعارًا وهوية بصرية">logos & identities</small></div></div>
+      <div class="logo-cell more rv" style="--dl:.15s"><div><b class="glow-t"><span class="count" data-to="50">0</span>+</b><small data-ar="شعارًا وهوية بصرية">logos & identities</small></div></div>
     </div>
   </div>
 </section>
